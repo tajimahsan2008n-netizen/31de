@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>৩১ ডিসেম্বর পার্টি ম্যানেজার — সদস্য পোর্টাল</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(99, 102, 241, 0.18), transparent 44%),
+        radial-gradient(circle at 86% 12%, rgba(245, 158, 11, 0.13), transparent 40%),
+        linear-gradient(180deg, #0f0d1f 0%, #14112b 50%, #1a1535 100%);
+      color: #f3f4f6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 5.5rem;
+    }
+    .violet-card {
+      background: linear-gradient(180deg, rgba(28, 25, 56, 0.92) 0%, rgba(18, 16, 40, 0.96) 100%);
+      border: 1px solid rgba(165, 180, 252, 0.15);
+      border-radius: 1.5rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .violet-tile {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(165, 180, 252, 0.12);
+      border-radius: 1.15rem;
+    }
+    .violet-input {
+      background: rgba(11, 10, 26, 0.85);
+      border: 1px solid rgba(165, 180, 252, 0.24);
+      border-radius: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .violet-input:focus {
+      outline: none;
+      border-color: #f6c453;
+      box-shadow: 0 0 0 3px rgba(246, 196, 83, 0.18);
+    }
+    .hero-scene {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2rem;
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      background:
+        linear-gradient(180deg, rgba(15, 13, 31, 0.35) 0%, rgba(20, 17, 43, 0.72) 52%, rgba(15, 13, 31, 0.96) 100%),
+        url('https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=1200&q=80'),
+        radial-gradient(circle at 50% 25%, #2b2556 0%, #14132d 60%, #0f0d1f 100%);
+      background-size: cover;
+      background-position: center;
+    }
+    .countdown-tile {
+      background: rgba(15, 13, 31, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(246, 196, 83, 0.32);
+      border-radius: 1.25rem;
+    }
+    .bottom-dock {
+      background: rgba(14, 12, 30, 0.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(165, 180, 252, 0.16);
+    }
+    /* Role-based ID Card themes */
+    .id-theme-gold {
+      background: linear-gradient(135deg, #1b162f 0%, #2d1f14 55%, #422b0c 100%);
+      border: 2px solid #f6c453;
+      box-shadow: 0 24px 60px -20px rgba(246, 196, 83, 0.32);
+    }
+    .id-theme-emerald {
+      background: linear-gradient(135deg, #0d1f24 0%, #0f2c27 55%, #064e3b 100%);
+      border: 2px solid #34d399;
+      box-shadow: 0 24px 60px -20px rgba(52, 211, 153, 0.3);
+    }
+    .id-theme-indigo {
+      background: linear-gradient(135deg, #12122e 0%, #1e1b4b 55%, #312e81 100%);
+      border: 2px solid #818cf8;
+      box-shadow: 0 24px 60px -20px rgba(129, 140, 248, 0.3);
+    }
+    .id-theme-slate {
+      background: linear-gradient(135deg, #13132b 0%, #1e293b 60%, #334155 100%);
+      border: 2px solid #94a3b8;
+      box-shadow: 0 24px 60px -20px rgba(148, 163, 184, 0.22);
+    }
+    #qrContainer img, #qrContainer canvas {
+      display: block !important;
+      margin: 0 auto !important;
+      border-radius: 0.5rem;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(165, 180, 252, 0.28); border-radius: 9999px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; padding-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-50 bg-[#0f0d1f]/88 backdrop-blur-xl border-b border-indigo-200/10 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="switchTab('dashboard')">
+        <div class="w-11 h-11 rounded-2xl bg-[#f6c453] text-[#0f0d1f] flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/20">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5.8 11.3 2 22l10.7-3.8" />
+            <path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01M22 2l-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" />
+            <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold text-white truncate">৩১ ডিসেম্বর পার্টি ম্যানেজার</h1>
+            <span id="syncPill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-300">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span id="syncText">লোকাল ডেমো</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">সদস্য পোর্টাল · পার্টি ও পিকনিক ২০২৬</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="userChip" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-xs font-bold text-emerald-300"></span>
+        <button id="btnLoginHeader" onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-full bg-[#f6c453] hover:bg-amber-300 text-[#0f0d1f] text-xs font-extrabold transition">লগইন</button>
+
+        <!-- Three-Dot (⋮) Menu -->
+        <div class="relative">
+          <button onclick="toggleThreeDot()" aria-label="মেনু" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 text-white flex items-center justify-center text-xl font-bold transition">⋮</button>
+          <div id="threeDotMenu" class="hidden absolute right-0 mt-2 w-60 violet-card p-2 z-50">
+            <button onclick="openSearchModal(); closeThreeDot();" class="w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-white hover:bg-white/10 flex items-center gap-3">
+              <span>🔍</span>
+              <span>সার্চ করুন</span>
+            </button>
+            <button onclick="switchTab('dashboard'); closeThreeDot();" class="w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-white hover:bg-white/10 flex items-center gap-3">
+              <span>🏠</span>
+              <span>হোম (ড্যাশবোর্ড)</span>
+            </button>
+            <button onclick="openFirebaseModal(); closeThreeDot();" class="w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-emerald-300 hover:bg-emerald-500/10 flex items-center gap-3">
+              <span>☁️</span>
+              <span>Firebase কানেক্ট</span>
+            </button>
+            <div id="logoutMenuWrap" class="hidden">
+              <div class="my-1 border-t border-white/10"></div>
+              <button onclick="logoutMember(); closeThreeDot();" class="w-full px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-rose-300 hover:bg-rose-500/10 flex items-center gap-3">
+                <span>🚪</span>
+                <span>লগআউট</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- Status Strip -->
+    <div id="statusStrip" class="violet-tile px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs no-print">
+      <div class="flex items-center gap-2 text-slate-300">
+        <span id="stripDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="stripMsg">লোকাল ডেমো মোড চালু আছে। ডেমো অ্যাকাউন্ট দিয়ে লগইন করুন বা Firebase কানেক্ট করুন।</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openFirebaseModal()" class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-bold hover:bg-emerald-500/25">Firebase</button>
+        <button onclick="openAuthModal('register')" class="px-3 py-1 rounded-lg bg-[#f6c453]/20 text-amber-200 font-bold hover:bg-[#f6c453]/30">রেজিস্ট্রেশন</button>
+      </div>
+    </div>
+
+    <!-- 1. DASHBOARD TAB -->
+    <section id="tabDashboard" class="space-y-5">
+      <div class="hero-scene p-6 sm:p-9 shadow-2xl space-y-5">
+        <svg class="pointer-events-none absolute inset-x-0 top-0 w-full h-24 opacity-75" viewBox="0 0 800 110" fill="none" aria-hidden="true">
+          <path d="M0 15 Q 200 75 400 22 T 800 28" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="2" />
+          <circle cx="95" cy="44" r="5" fill="#fde68a" />
+          <circle cx="225" cy="56" r="5.5" fill="#fbbf24" />
+          <circle cx="375" cy="24" r="5" fill="#fef08a" />
+          <circle cx="525" cy="42" r="5.5" fill="#fbbf24" />
+          <circle cx="695" cy="33" r="5" fill="#fde68a" />
+        </svg>
+
+        <div class="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-bold backdrop-blur-md">
+          <span>✨</span>
+          <span>৩১ ডিসেম্বর ২০২৬ · সন্ধ্যা ৬টা থেকে মধ্যরাত</span>
+        </div>
+
+        <div class="relative space-y-2 max-w-2xl">
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.12] tracking-tight drop-shadow">
+            থার্টি ফার্স্ট নাইট পার্টি ও পিকনিক
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200/95 leading-relaxed">
+            বারবিকিউ, গান-আড্ডা আর মধ্যরাতের কাউন্টডাউন — সদস্য তালিকা, স্বচ্ছ বাজেট, খাবার মেনু ও ডিজিটাল আইডি কার্ড সব এক জায়গায়।
+          </p>
+        </div>
+
+        <div class="relative grid grid-cols-4 gap-2.5 sm:gap-4 pt-1">
+          <div class="countdown-tile py-3.5 px-2 text-center">
+            <div id="cdDays" class="text-2xl sm:text-4xl font-extrabold text-amber-300">০৪</div>
+            <div class="text-[11px] sm:text-xs text-slate-200 mt-1">দিন বাকি</div>
+          </div>
+          <div class="countdown-tile py-3.5 px-2 text-center">
+            <div id="cdHours" class="text-2xl sm:text-4xl font-extrabold text-amber-300">১১</div>
+            <div class="text-[11px] sm:text-xs text-slate-200 mt-1">ঘণ্টা বাকি</div>
+          </div>
+          <div class="countdown-tile py-3.5 px-2 text-center">
+            <div id="cdMins" class="text-2xl sm:text-4xl font-extrabold text-amber-300">২৭</div>
+            <div class="text-[11px] sm:text-xs text-slate-200 mt-1">মিনিট বাকি</div>
+          </div>
+          <div class="countdown-tile py-3.5 px-2 text-center">
+            <div id="cdSecs" class="text-2xl sm:text-4xl font-extrabold text-amber-300">০০</div>
+            <div class="text-[11px] sm:text-xs text-slate-200 mt-1">সেকেন্ড বাকি</div>
+          </div>
+        </div>
+
+        <div class="relative flex flex-wrap gap-2.5 pt-1 no-print">
+          <button onclick="openAuthModal('register')" class="px-4 py-2.5 rounded-xl bg-[#f6c453] text-[#0f0d1f] text-xs sm:text-sm font-extrabold hover:bg-amber-300 transition">সদস্য রেজিস্ট্রেশন</button>
+          <button onclick="switchTab('duties')" class="px-4 py-2.5 rounded-xl bg-white/15 text-white text-xs sm:text-sm font-bold hover:bg-white/25 transition backdrop-blur-md">🪪 আমার আইডি কার্ড</button>
+          <button onclick="switchTab('duties'); setTimeout(() => document.getElementById('homeCollectionSection')?.scrollIntoView({behavior:'smooth'}), 120);" class="px-4 py-2.5 rounded-xl bg-emerald-500/25 border border-emerald-300/35 text-emerald-100 text-xs sm:text-sm font-bold hover:bg-emerald-500/35 transition">🎒 বাসা থেকে কালেকশন</button>
+          <button onclick="switchTab('budget')" class="px-4 py-2.5 rounded-xl bg-indigo-500/35 border border-indigo-300/30 text-indigo-100 text-xs sm:text-sm font-bold hover:bg-indigo-500/45 transition">💰 চাঁদা ও বাজেট</button>
+        </div>
+      </div>
+
+      <!-- Stat Summary Cards -->
+      <div id="statGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+
+      <!-- Notice Board & Emergency Hub -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 violet-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-white">📌 নোটিস বোর্ড</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-[11px] font-bold">সর্বশেষ আপডেট</span>
+          </div>
+          <div id="noticeList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 violet-card p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-white">🚨 ইমার্জেন্সি ও ভেন্যু হাব</h3>
+          <div class="violet-tile p-3.5 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between gap-2"><span class="text-slate-400">ভেন্যু:</span><b class="text-white text-right">পদ্মা রিসোর্ট ভিউ, আলুকদিয়া</b></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-400">মেডিকেল/ফার্স্ট-এইড:</span><b class="text-emerald-300">ডা. সামিয়া (০১৭০০-০০০০০০)</b></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-400">জরুরি যোগাযোগ:</span><b class="text-amber-300">আরিফ (আহ্বায়ক)</b></div>
+          </div>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+            <li>গ্রিল ও আগুনের কাছে নিরাপদ দূরত্ব বজায় রাখুন।</li>
+            <li>নির্ধারিত স্থানে ময়লা ফেলুন এবং পরিবেশ পরিষ্কার রাখুন।</li>
+            <li>গেটে প্রবেশের সময় আপনার ডিজিটাল আইডি কার্ডের QR কোড দেখান।</li>
+          </ul>
+          <a href="https://maps.google.com/?q=Alukdia+Chuadanga+Bangladesh" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold hover:bg-emerald-300 transition">🗺️ ভেন্যু ম্যাপ খুলুন</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MEMBERS TAB -->
+    <section id="tabMembers" class="hidden space-y-4">
+      <div class="violet-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-white">অনুমোদিত সদস্য তালিকা</h2>
+            <p class="text-xs text-slate-400">গোপনীয়তার জন্য অন্য সদস্যদের ফোন নম্বর আংশিক হাইড করা হয়েছে</p>
+          </div>
+          <button onclick="openAuthModal('register')" class="px-4 py-2 rounded-xl bg-[#f6c453] text-[#0f0d1f] text-xs font-extrabold">+ নতুন রেজিস্ট্রেশন</button>
+        </div>
+
+        <div id="rsvpSummary" class="grid grid-cols-3 gap-2.5 text-center"></div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="memberSearchInput" oninput="renderMembers()" type="text" placeholder="নাম, UID বা পদবি দিয়ে খুঁজুন..." class="violet-input flex-1 px-4 py-2.5 text-sm text-white" />
+          <select id="memberFilterSelect" onchange="renderMembers()" class="violet-input px-3.5 py-2.5 text-sm text-white font-semibold">
+            <option value="ALL">সবাই</option>
+            <option value="Going">Going</option>
+            <option value="Maybe">Maybe</option>
+            <option value="Committee">কমিটি সদস্য</option>
+          </select>
+        </div>
+
+        <div id="membersList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- 3. BUDGET TAB -->
+    <section id="tabBudget" class="hidden space-y-4">
+      <div class="violet-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-white">স্বচ্ছ বাজেট বনাম প্রকৃত খরচ</h2>
+            <p id="perHeadInfo" class="text-xs text-amber-300 font-bold mt-0.5"></p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">রিয়েল-টাইম হিসাব</span>
+        </div>
+        <div id="budgetBars" class="space-y-3.5"></div>
+      </div>
+
+      <!-- Personal Payment Submission -->
+      <div class="violet-card p-5 space-y-3.5">
+        <div>
+          <h3 class="text-base font-extrabold text-white">💳 আমার চাঁদা / পেমেন্ট জমা দিন</h3>
+          <p class="text-xs text-slate-400">জমা দিলে তা Pending Verification অবস্থায় যাবে এবং অ্যাডমিন যাচাই করলে ভেরিফায়েড হবে।</p>
+        </div>
+        <form onsubmit="submitPayment(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="payAmount" type="number" min="100" required placeholder="টাকার পরিমাণ (৳)" class="violet-input px-3.5 py-2.5 text-sm text-white" />
+          <select id="payMethod" class="violet-input px-3.5 py-2.5 text-sm text-white font-semibold">
+            <option value="bKash">bKash</option>
+            <option value="Nagad">Nagad</option>
+            <option value="Rocket">Rocket</option>
+            <option value="Cash">ক্যাশ (হাতে)</option>
+          </select>
+          <input id="payTrx" type="text" required placeholder="TrxID / রেফারেন্স নম্বর" class="violet-input px-3.5 py-2.5 text-sm text-white" />
+          <button class="sm:col-span-3 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm transition">পেমেন্ট রিকোয়েস্ট পাঠান</button>
+        </form>
+        <div id="myPaymentsList" class="space-y-2 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- 4. MENU TAB -->
+    <section id="tabMenu" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="violet-card p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-amber-300">🍖 ইভেন্ট ফুড মেনু</h2>
+          <div id="foodMenuList" class="space-y-2.5 text-sm"></div>
+        </div>
+        <div class="violet-card p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-emerald-300">🎒 বাসা থেকে আনা সামগ্রী</h2>
+          <div id="homeItemsList" class="space-y-2 text-sm"></div>
+        </div>
+      </div>
+
+      <div class="violet-card p-5 space-y-3.5">
+        <h3 class="text-base font-extrabold text-white">🗳️ সদস্যদের মতামত ও পোল (ভোট দিন)</h3>
+        <div id="pollsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 5. DUTIES & ID CARD TAB -->
+    <section id="tabDuties" class="hidden space-y-5">
+      <!-- Personal Digital ID Card with REAL QR Code -->
+      <div class="violet-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-white">🪪 আমার ডিজিটাল আইডি কার্ড (QR কোডসহ)</h2>
+            <p class="text-xs text-slate-400">আপনার দায়িত্ব অনুযায়ী অটো-জেনারেটেড কার্ড; স্ক্যানযোগ্য QR কোডে আপনার সব তথ্য সংরক্ষিত</p>
+          </div>
+          <button id="btnDownloadId" onclick="downloadIdCardPng()" class="px-4 py-2.5 rounded-xl bg-[#f6c453] hover:bg-amber-300 text-[#0f0d1f] text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-1.5">
+            <span>⬇️</span><span>PNG ডাউনলোড করুন</span>
+          </button>
+        </div>
+
+        <div id="idCardWrap" class="flex justify-center">
+          <div id="idCardElement" class="w-full max-w-md rounded-3xl p-5 sm:p-6 relative overflow-hidden text-white id-theme-slate">
+            <!-- Top Row -->
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold tracking-wider uppercase text-amber-300">৩১ ডিসেম্বর পার্টি ও পিকনিক ২০২৬</div>
+                <div id="idRoleBadge" class="inline-flex items-center gap-1.5 mt-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white">
+                  সাধারণ সদস্য
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-slate-300 uppercase">UID</div>
+                <div id="idUid" class="text-sm font-mono font-extrabold text-amber-200">MEM-000</div>
+              </div>
+            </div>
+
+            <!-- Middle Row: Details + Real QR Code -->
+            <div class="mt-5 flex items-center justify-between gap-4">
+              <div class="space-y-1.5 min-w-0">
+                <div id="idName" class="text-xl sm:text-2xl font-extrabold text-white truncate">লগইন করুন</div>
+                <div id="idDuty" class="text-xs text-slate-200">দায়িত্ব: অংশগ্রহণকারী</div>
+                <div id="idPhone" class="text-xs font-mono text-slate-300">📞 —</div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span id="idStatusPill" class="px-2 py-0.5 rounded-md bg-emerald-500/25 text-emerald-200 text-[10px] font-bold">Verified</span>
+                  <span id="idPayPill" class="px-2 py-0.5 rounded-md bg-amber-400/25 text-amber-200 text-[10px] font-bold">Payment: —</span>
+                </div>
+              </div>
+
+              <!-- Real Scannable QR Code Container -->
+              <div class="shrink-0 bg-white p-2 rounded-2xl shadow-lg">
+                <div id="qrContainer" class="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center"></div>
+                <div class="text-[9px] text-center font-bold text-slate-800 mt-1">স্ক্যান করে যাচাই করুন</div>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-5 pt-3 border-t border-white/15 flex items-center justify-between text-[10px] text-slate-300">
+              <span>ভেন্যু: পদ্মা রিসোর্ট ভিউ, আলুকদিয়া</span>
+              <span class="font-bold text-amber-300">© 2026 @Tajim Ahsan</span>
+            </div>
+          </div>
+        </div>
+        <p id="idLoginPrompt" class="hidden text-center text-xs text-amber-300 font-semibold">নিজের আইডি কার্ড ও QR কোড পেতে অনুগ্রহ করে লগইন করুন।</p>
+      </div>
+
+      <!-- Auto-synced Committee Members List -->
+      <div class="violet-card p-5 space-y-3.5">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">👥 কমিটি ও দায়িত্বপ্রাপ্ত সদস্যবৃন্দ</h3>
+          <p class="text-xs text-slate-400">অ্যাডমিন প্যানেল থেকে যাদের দায়িত্ব নির্ধারণ করা হবে, তারা স্বয়ংক্রিয়ভাবে এখানে যুক্ত হবেন</p>
+        </div>
+        <div id="committeeList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Home Collection Entry & Tracker (বাসা থেকে কালেকশন ও সামগ্রী সংগ্রহ) -->
+      <div id="homeCollectionSection" class="violet-card p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">🎒 বাসা থেকে কালেকশন ও সামগ্রী সংগ্রহ</h3>
+            <p class="text-xs text-slate-400 mt-0.5">কমিটির দায়িত্ব অনুযায়ী কার বাসা থেকে কী সংগ্রহ করা হলো বা বাকি আছে তার লাইভ ট্র্যাকার</p>
+          </div>
+          <span id="hcRoleBadge" class="px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold">ভিউ মোড</span>
+        </div>
+
+        <!-- Summary Stat Strip -->
+        <div id="hcSummaryStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center"></div>
+
+        <!-- Entry Form -->
+        <form id="hcForm" onsubmit="submitHomeCollection(event)" class="violet-tile p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div id="hcFormTitle" class="text-sm font-extrabold text-emerald-300">➕ নতুন কালেকশন এন্ট্রি</div>
+            <span id="hcFormHint" class="text-[11px] text-slate-400">লগইন করলে অটো-ফিল হবে</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="hcItem" type="text" required placeholder="সামগ্রীর নাম (যেমন: বড় ডেকচি, সাউন্ড বক্স)" class="violet-input px-3.5 py-2.5 text-sm text-white" />
+            <input id="hcQty" type="text" required placeholder="পরিমাণ / সংখ্যা (যেমন: ২টি, ১ সেট)" class="violet-input px-3.5 py-2.5 text-sm text-white" />
+            <input id="hcFrom" type="text" required placeholder="কোন বাসা / কার কাছ থেকে সংগ্রহ" class="violet-input px-3.5 py-2.5 text-sm text-white" />
+            <input id="hcCollector" type="text" required placeholder="সংগ্রহকারী / দায়িত্বপ্রাপ্ত সদস্য" class="violet-input px-3.5 py-2.5 text-sm text-white" />
+            <select id="hcStatus" class="violet-input px-3.5 py-2.5 text-sm text-white font-semibold">
+              <option value="সংগ্রহ বাকি">সংগ্রহ বাকি (Pending)</option>
+              <option value="সংগৃহীত">সংগৃহীত (Collected)</option>
+              <option value="ভেন্যুতে জমা">ভেন্যুতে জমা (Delivered)</option>
+              <option value="ফেরত দেওয়া হয়েছে">ফেরত দেওয়া হয়েছে (Returned)</option>
+            </select>
+            <input id="hcNote" type="text" placeholder="মন্তব্য / নোট (ঐচ্ছিক, যেমন: ফেরত দিতে হবে)" class="violet-input px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+            ✅ কালেকশন তালিকায় যুক্ত করুন
+          </button>
+        </form>
+
+        <!-- Filter Pills -->
+        <div id="hcFilterPills" class="flex flex-wrap gap-2"></div>
+
+        <!-- Collection List -->
+        <div id="hcList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Footer Credit -->
+    <footer class="pt-2 pb-2 text-center text-xs text-slate-400 no-print">
+      <div class="violet-tile px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>৩১ ডিসেম্বর পার্টি ম্যানেজার · সদস্য পোর্টাল</span>
+        <span class="font-bold text-amber-300">© 2026 @Tajim Ahsan</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fixed 6-Tab Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-50 bottom-dock no-print">
+    <div class="max-w-5xl mx-auto px-2 py-1.5 grid grid-cols-6 gap-1">
+      <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn"></button>
+      <button data-tab="members" onclick="switchTab('members')" class="nav-btn"></button>
+      <button data-tab="budget" onclick="switchTab('budget')" class="nav-btn"></button>
+      <button data-tab="menu" onclick="switchTab('menu')" class="nav-btn"></button>
+      <button data-tab="duties" onclick="switchTab('duties')" class="nav-btn"></button>
+      <button data-tab="schedule" onclick="switchTab('schedule')" class="nav-btn"></button>
+    </div>
+  </nav>
+
+  <!-- Auth Modal (Member Login & Registration ONLY) -->
+  <div id="authModal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="violet-card w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">সদস্য লগইন ও রেজিস্ট্রেশন</h3>
+        <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-white/10 font-bold text-white">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-black/45 text-xs font-bold">
+        <button id="authTabLogin" onclick="setAuthTab('login')" class="py-2 rounded-xl">লগইন</button>
+        <button id="authTabReg" onclick="setAuthTab('register')" class="py-2 rounded-xl">নতুন রেজিস্ট্রেশন</button>
+      </div>
+
+      <!-- Pending Alert Box -->
+      <div id="pendingAlertBox" class="hidden p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-semibold leading-relaxed">
+        আপনার আবেদনটি অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে। অনুমোদন হলেই আপনি লগইন করতে পারবেন।
+      </div>
+
+      <form id="formLogin" onsubmit="handleLogin(event)" class="space-y-3">
+        <input id="loginId" type="text" required placeholder="ফোন নম্বর বা ইমেইল" class="violet-input w-full px-4 py-3 text-sm text-white" />
+        <input id="loginPass" type="password" required placeholder="পাসওয়ার্ড" class="violet-input w-full px-4 py-3 text-sm text-white" />
+        <button class="w-full py-3 rounded-xl bg-[#f6c453] hover:bg-amber-300 text-[#0f0d1f] font-extrabold text-sm transition">লগইন করুন</button>
+        <div class="violet-tile p-3 text-[11px] text-slate-300 space-y-1">
+          <div class="font-bold text-amber-300">ডেমো অ্যাকাউন্ট (টেস্ট করার জন্য):</div>
+          <div>কমিটি সদস্য (আহ্বায়ক): <code class="text-white">01711111111</code> / পাসওয়ার্ড: <code class="text-white">1234</code></div>
+          <div>অর্থ-দায়িত্বশীল: <code class="text-white">01733333333</code> / পাসওয়ার্ড: <code class="text-white">1234</code></div>
+          <div>সাধারণ সদস্য: <code class="text-white">01722222222</code> / পাসওয়ার্ড: <code class="text-white">1234</code></div>
+        </div>
+      </form>
+
+      <form id="formRegister" onsubmit="handleRegister(event)" class="hidden space-y-3">
+        <input id="regName" type="text" required placeholder="পূর্ণ নাম" class="violet-input w-full px-4 py-2.5 text-sm text-white" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="regPhone" type="tel" required placeholder="ফোন নম্বর (যেমন: 017xxxxxxxx)" class="violet-input w-full px-3.5 py-2.5 text-sm text-white" />
+          <input id="regEmail" type="email" required placeholder="ইমেইল" class="violet-input w-full px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="regPass" type="password" required minlength="4" placeholder="পাসওয়ার্ড (৪+ অক্ষর)" class="violet-input w-full px-3.5 py-2.5 text-sm text-white" />
+          <select id="regRsvp" class="violet-input w-full px-3.5 py-2.5 text-sm text-white font-semibold">
+            <option value="Going">Going (যাব)</option>
+            <option value="Maybe">Maybe (সম্ভাবনা)</option>
+            <option value="Not Going">Not Going (না)</option>
+          </select>
+        </div>
+        <button class="w-full py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm transition">রেজিস্ট্রেশন জমা দিন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div id="searchModal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-start justify-center pt-16 px-4">
+    <div class="violet-card w-full max-w-xl p-5 space-y-3">
+      <div class="flex items-center gap-2.5">
+        <input id="globalSearchInput" oninput="runGlobalSearch()" type="text" placeholder="সার্চ করুন: সদস্য, কমিটি, মেনু, নোটিস, বাজেট..." class="violet-input flex-1 px-4 py-3 text-sm text-white" />
+        <button onclick="closeSearchModal()" class="px-3.5 py-3 rounded-xl bg-white/10 font-bold text-white">✕</button>
+      </div>
+      <div id="globalSearchResults" class="max-h-80 overflow-y-auto scrollbar-thin space-y-2 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Firebase Config Modal -->
+  <div id="firebaseModal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="violet-card w-full max-w-lg p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Firebase মাল্টি-ডিভাইস সিঙ্ক</h3>
+          <p class="text-xs text-slate-400">সব ডিভাইসে লাইভ ডেটা সিঙ্ক করতে Firebase Config JSON দিন</p>
+        </div>
+        <button onclick="closeFirebaseModal()" class="px-3 py-1.5 rounded-xl bg-white/10 font-bold text-white">✕</button>
+      </div>
+      <textarea id="fbConfigText" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="violet-input w-full p-3 text-xs font-mono text-emerald-300"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="clearFirebaseConfig()" class="px-4 py-2 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-bold">ডেমো মোড</button>
+        <button onclick="saveFirebaseConfig()" class="px-5 py-2 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold">সংরক্ষণ ও কানেক্ট</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const DATA_KEY = 'party_31_member_portal_v1';
+    const SESS_KEY = 'party_31_member_session_v1';
+    const FB_KEY = 'party_31_fb_config_v1';
+
+    function seedData() {
+      return {
+        meta: { eventName: '৩১ ডিসেম্বর পার্টি ও পিকনিক ২০২৬', venue: 'পদ্মা রিসোর্ট ভিউ, আলুকদিয়া', chandaRate: 1500 },
+        members: [
+          { id: 'MEM-101', name: 'আরিফ মাহমুদ', phone: '01711111111', email: 'arif@party.local', password: '1234', status: 'Approved', rsvp: 'Going', guests: 1, paymentStatus: 'Paid', committeeRole: 'আহ্বায়ক', duty: 'সার্বিক সমন্বয় ও অনুষ্ঠান পরিচালনা' },
+          { id: 'MEM-102', name: 'নাদিয়া ইসলাম', phone: '01722222222', email: 'nadia@party.local', password: '1234', status: 'Approved', rsvp: 'Going', guests: 0, paymentStatus: 'Paid', committeeRole: '', duty: 'অংশগ্রহণকারী' },
+          { id: 'MEM-103', name: 'তানভীর আহমেদ', phone: '01733333333', email: 'tanvir@party.local', password: '1234', status: 'Approved', rsvp: 'Going', guests: 1, paymentStatus: 'Paid', committeeRole: 'অর্থ-দায়িত্বশীল', duty: 'চাঁদা সংগ্রহ, হিসাব ও ক্যাশ হ্যান্ডওভার' },
+          { id: 'MEM-104', name: 'মেহেদী হাসান', phone: '01744444444', email: 'mehedi@party.local', password: '1234', status: 'Approved', rsvp: 'Going', guests: 0, paymentStatus: 'Partial', committeeRole: 'বাজার ও রান্না কমিটি', duty: 'বাজার, গ্রিল ও খাবার পরিবেশন' },
+          { id: 'MEM-105', name: 'সাদিয়া আক্তার', phone: '01755555555', email: 'sadia@party.local', password: '1234', status: 'Approved', rsvp: 'Maybe', guests: 0, paymentStatus: 'Due', committeeRole: '', duty: 'অংশগ্রহণকারী' },
+          { id: 'MEM-106', name: 'রাকিবুল ইসলাম', phone: '01766666666', email: 'rakib@party.local', password: '1234', status: 'Pending', rsvp: 'Going', guests: 0, paymentStatus: 'Due', committeeRole: '', duty: 'অপেক্ষমাণ' }
+        ],
+        budgets: [
+          { category: 'বাজার/খাবার', allocated: 14000, spent: 7200 },
+          { category: 'গ্রিল/রান্না', allocated: 5500, spent: 2800 },
+          { category: 'ভেন্যু/ডেকোরেশন', allocated: 6000, spent: 3000 },
+          { category: 'সাউন্ড ও বিনোদন', allocated: 3500, spent: 1500 },
+          { category: 'যাতায়াত', allocated: 4500, spent: 1200 },
+          { category: 'জরুরি রিজার্ভ', allocated: 2500, spent: 500 }
+        ],
+        payments: [
+          { id: 'PAY-501', memberId: 'MEM-101', memberName: 'আরিফ মাহমুদ', amount: 1500, method: 'bKash', trxId: 'BKS9104X', status: 'Verified', date: '2026-12-20' },
+          { id: 'PAY-502', memberId: 'MEM-102', memberName: 'নাদিয়া ইসলাম', amount: 1500, method: 'Nagad', trxId: 'NGD2218A', status: 'Verified', date: '2026-12-22' },
+          { id: 'PAY-503', memberId: 'MEM-103', memberName: 'তানভীর আহমেদ', amount: 1500, method: 'Cash', trxId: 'CSH-01', status: 'Verified', date: '2026-12-23' }
+        ],
+        notices: [
+          { id: 'N-1', title: 'চাঁদা জমার শেষ তারিখ ২৮ ডিসেম্বর', body: 'যারা এখনো চাঁদা জমা দেননি, অনুগ্রহ করে বাজেট ট্যাব থেকে পেমেন্ট রিকোয়েস্ট পাঠান।', date: '২৬ ডিসেম্বর ২০২৬', urgent: true },
+          { id: 'N-2', title: 'ডিজিটাল আইডি কার্ড বাধ্যতামূলক', body: 'দায়িত্ব ট্যাব থেকে আপনার QR কোডযুক্ত আইডি কার্ডটি PNG আকারে ডাউনলোড করে মোবাইলে রাখুন।', date: '২৭ ডিসেম্বর ২০২৬', urgent: false }
+        ],
+        menu: [
+          { title: 'ওয়েলকাম ড্রিংকস ও স্ন্যাকস', detail: 'গরম কফি, কোল্ড ড্রিংকস ও ফ্রেঞ্চ ফ্রাই', time: 'সন্ধ্যা ৬:৩০' },
+          { title: 'লাইভ চিকেন ও বিফ বারবিকিউ', detail: 'স্পেশাল মেরিনেশন, নান রুটি ও রাইতা', time: 'রাত ৮:৩০' },
+          { title: 'মেইন ডিনার', detail: 'বাসমতী চিকেন বিরিয়ানি, ডিম, সালাদ ও বোরহানি', time: 'রাত ১০:৩০' },
+          { title: 'মিডনাইট সেলিব্রেশন', detail: 'নিউ ইয়ার কেক কাটিং ও ডেজার্ট', time: 'রাত ১২:০০' }
+        ],
+        homeItems: [
+          { item: 'রিচার্জেবল লাইট ও পাওয়ার ব্যাংক', qty: '৩টি', member: 'আরিফ মাহমুদ', status: 'Packed' },
+          { item: 'বড় পাতিল ও পরিবেশন থালা', qty: '১ সেট', member: 'তানভীর আহমেদ', status: 'Ready' },
+          { item: 'ব্লুটুথ স্পিকার ও মাইক', qty: '১ সেট', member: 'মেহেদী হাসান', status: 'Confirmed' }
+        ],
+        homeCollections: [
+          { id: 'HC-101', item: 'বড় ডেকচি ও ঢাকনা', qty: '২টি', collectedFrom: 'তানভীর আহমেদের বাসা', collectorName: 'মেহেদী হাসান', collectorRole: 'বাজার ও রান্না কমিটি', collectorId: 'MEM-104', status: 'সংগৃহীত', note: 'রান্না শেষে ধুয়ে ফেরত দিতে হবে', updatedBy: 'মেহেদী হাসান', updatedAt: '২৭ ডিসেম্বর, ১১:১০ AM' },
+          { id: 'HC-102', item: 'সাউন্ড বক্স ও মাইক', qty: '১ সেট', collectedFrom: 'আরিফ মাহমুদের বাসা', collectorName: 'আরিফ মাহমুদ', collectorRole: 'আহ্বায়ক', collectorId: 'MEM-101', status: 'ভেন্যুতে জমা', note: 'পাওয়ার কেবলসহ ব্যাগে রাখা আছে', updatedBy: 'আরিফ মাহমুদ', updatedAt: '২৭ ডিসেম্বর, ১০:৩০ AM' },
+          { id: 'HC-103', item: 'এক্সটেনশন কর্ড ও এলইডি লাইট', qty: '৩টি', collectedFrom: 'নাদিয়া ইসলামের বাসা', collectorName: 'আরিফ মাহমুদ', collectorRole: 'আহ্বায়ক', collectorId: 'MEM-101', status: 'সংগ্রহ বাকি', note: 'বিকাল ৪টার মধ্যে আনতে হবে', updatedBy: 'আরিফ মাহমুদ', updatedAt: '২৬ ডিসেম্বর, ০৯:১৫ PM' },
+          { id: 'HC-104', item: 'পাটি ও বড় চাদর', qty: '৪টি', collectedFrom: 'তানভীর আহমেদের বাসা', collectorName: 'তানভীর আহমেদ', collectorRole: 'অর্থ-দায়িত্বশীল', collectorId: 'MEM-103', status: 'সংগৃহীত', note: 'ভিজবে না এমন ব্যাগে রাখা', updatedBy: 'তানভীর আহমেদ', updatedAt: '২৭ ডিসেম্বর, ০৯:০০ AM' },
+          { id: 'HC-105', item: 'মরিচ, মসলা ও কয়লা রাখার বস্তা', qty: '১ প্যাকেট', collectedFrom: 'মেহেদী হাসানের বাসা', collectorName: 'মেহেদী হাসান', collectorRole: 'বাজার ও রান্না কমিটি', collectorId: 'MEM-104', status: 'ফেরত দেওয়া হয়েছে', note: 'অতিরিক্ত মসলা বাসায় ফেরত', updatedBy: 'মেহেদী হাসান', updatedAt: '২৬ ডিসেম্বর, ০৬:৪৫ PM' }
+        ],
+        polls: [
+          { id: 'PL-1', question: 'বারবিকিউতে ঝালের মাত্রা কেমন হবে?', options: [{ label: 'মিডিয়াম স্পাইসি', votes: 8 }, { label: 'বেশি স্পাইসি', votes: 4 }, { label: 'কম ঝাল', votes: 3 }] },
+          { id: 'PL-2', question: 'রাত ১১টার পর কোন আয়োজন থাকবে?', options: [{ label: 'আকৌস্টিক গান-আড্ডা', votes: 11 }, { label: 'ফটো সেশন ও কুইজ', votes: 5 }] }
+        ],
+        schedule: [
+          { time: '০৬:০০ PM', title: 'গেট ওপেন ও QR কোড চেক-ইন', owner: 'কমিটি সদস্যবৃন্দ' },
+          { time: '০৬:৩০ PM', title: 'ওয়েলকাম ড্রিংকস ও আড্ডা শুরু', owner: 'আপ্যায়ন টিম' },
+          { time: '০৮:০০ PM', title: 'বারবিকিউ সেশন ও লাইভ মিউজিক', owner: 'বাজার ও রান্না কমিটি' },
+          { time: '১০:৩০ PM', title: 'রাতের খাবার (ডিনার)', owner: 'সকল সদস্য' },
+          { time: '১১:৫৫ PM', title: 'মধ্যরাতের কাউন্টডাউন শুরু', owner: 'আহ্বায়ক ও সবাই' },
+          { time: '১২:০০ AM', title: 'হ্যাপি নিউ ইয়ার ২০২৭ ও কেক কাটিং', owner: 'সকল সদস্য' }
+        ]
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(DATA_KEY);
+        const parsed = raw ? JSON.parse(raw) : seedData();
+        if (!Array.isArray(parsed.homeCollections)) {
+          parsed.homeCollections = seedData().homeCollections;
+        }
+        return parsed;
+      } catch {
+        return seedData();
+      }
+    })();
+    let session = (() => {
+      try { return JSON.parse(localStorage.getItem(SESS_KEY) || 'null'); } catch { return null; }
+    })();
+    let currentTab = 'dashboard';
+    let hcFilter = 'সব';
+    let fbDocRef = null;
+    let fbOnline = false;
+    let qrInstance = null;
+
+    const fmtBDT = (n) => '৳' + Number(n || 0).toLocaleString('bn-BD');
+    const toBn = (n) => String(n).padStart(2, '0').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+    const maskPhone = (p, isSelf) => {
+      if (!p) return '—';
+      if (isSelf) return p;
+      const s = String(p);
+      return s.length >= 8 ? s.slice(0, 3) + '****' + s.slice(-3) : '****';
+    };
+
+    function toast(msg, tone = 'info') {
+      const cls = tone === 'success' ? 'bg-emerald-400 text-slate-950' : tone === 'warn' ? 'bg-[#f6c453] text-[#0f0d1f]' : tone === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white border border-white/15';
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold pointer-events-auto ${cls}`;
+      el.textContent = msg;
+      document.getElementById('toastContainer').appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    async function persist() {
+      localStorage.setItem(DATA_KEY, JSON.stringify(state));
+      if (fbOnline && fbDocRef) {
+        try {
+          await setDoc(fbDocRef, { payload: JSON.stringify(state), updatedAt: Date.now() }, { merge: true });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    }
+
+    async function initFirebase() {
+      let cfg = null;
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try { cfg = JSON.parse(__firebase_config); } catch {}
+      }
+      if (!cfg) {
+        try { cfg = JSON.parse(localStorage.getItem(FB_KEY) || 'null'); } catch {}
+      }
+      if (!cfg?.apiKey || !cfg?.projectId) return setSyncStatus(false);
+
+      try {
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'picnic-31-dec-2026';
+        const app = initializeApp(cfg, 'member-portal-app');
+        const auth = getAuth(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        const db = getFirestore(app);
+        fbDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_state_v1');
+        const snap = await getDoc(fbDocRef);
+        if (!snap.exists()) {
+          await setDoc(fbDocRef, { payload: JSON.stringify(state), updatedAt: Date.now() });
+        }
+        fbOnline = true;
+        setSyncStatus(true, cfg.projectId);
+        onSnapshot(fbDocRef, (d) => {
+          if (!d.exists() || !d.data()?.payload) return;
+          try {
+            state = JSON.parse(d.data().payload);
+            localStorage.setItem(DATA_KEY, JSON.stringify(state));
+            renderAll();
+          } catch {}
+        }, () => setSyncStatus(false));
+      } catch {
+        fbOnline = false;
+        setSyncStatus(false);
+      }
+    }
+
+    function setSyncStatus(online, pid = '') {
+      document.getElementById('syncText').textContent = online ? `লাইভ (${pid})` : 'লোকাল ডেমো';
+      document.getElementById('syncDot').className = `w-1.5 h-1.5 rounded-full ${online ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`;
+      document.getElementById('stripDot').className = `w-2 h-2 rounded-full ${online ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`;
+      document.getElementById('stripMsg').textContent = online
+        ? `Firebase লাইভ সিঙ্ক সক্রিয় (${pid}) — কমিটি দায়িত্ব ও অনুমোদন রিয়েল-টাইমে আপডেট হবে।`
+        : 'লোকাল ডেমো মোড চালু আছে। ডেমো অ্যাকাউন্ট দিয়ে লগইন করুন বা Firebase কানেক্ট করুন।';
+    }
+
+    function updateCountdown() {
+      const target = new Date('2026-12-31T23:59:59+06:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cdDays').textContent = toBn(Math.floor(diff / 86400000));
+      document.getElementById('cdHours').textContent = toBn(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById('cdMins').textContent = toBn(Math.floor((diff % 3600000) / 60000));
+      document.getElementById('cdSecs').textContent = toBn(Math.floor((diff % 60000) / 1000));
+    }
+
+    const NAV_TABS = [
+      { id: 'dashboard', label: 'ড্যাশবোর্ড', icon: '🎛️' },
+      { id: 'members', label: 'সদস্য', icon: '👥' },
+      { id: 'budget', label: 'বাজেট', icon: '👛' },
+      { id: 'menu', label: 'মেনু', icon: '🍽️' },
+      { id: 'duties', label: 'দায়িত্ব', icon: '🪪' },
+      { id: 'schedule', label: 'সময়সূচি', icon: '🕒' }
+    ];
+
+    window.switchTab = (tab) => {
+      currentTab = tab;
+      NAV_TABS.forEach(t => {
+        const el = document.getElementById('tab' + t.id.charAt(0).toUpperCase() + t.id.slice(1));
+        if (el) el.classList.toggle('hidden', t.id !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const item = NAV_TABS.find(x => x.id === btn.dataset.tab);
+        const active = btn.dataset.tab === tab;
+        btn.className = `nav-btn flex flex-col items-center py-1.5 rounded-2xl text-[11px] font-bold transition ${active ? 'bg-[#f6c453]/20 text-amber-300 border border-[#f6c453]/40' : 'text-slate-400 hover:text-white'}`;
+        btn.innerHTML = `<span class="text-base leading-none mb-0.5">${item.icon}</span><span>${item.label}</span>`;
+      });
+      renderAll();
+    };
+
+    window.toggleThreeDot = () => document.getElementById('threeDotMenu').classList.toggle('hidden');
+    window.closeThreeDot = () => document.getElementById('threeDotMenu').classList.add('hidden');
+
+    // Auth Modal
+    window.openAuthModal = (mode = 'login') => {
+      document.getElementById('authModal').classList.remove('hidden');
+      document.getElementById('pendingAlertBox').classList.add('hidden');
+      setAuthTab(mode);
+    };
+    window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
+    window.setAuthTab = (mode) => {
+      document.getElementById('formLogin').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('formRegister').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('authTabLogin').className = mode === 'login' ? 'py-2 rounded-xl bg-white/15 text-white' : 'py-2 rounded-xl text-slate-400';
+      document.getElementById('authTabReg').className = mode === 'register' ? 'py-2 rounded-xl bg-white/15 text-white' : 'py-2 rounded-xl text-slate-400';
+    };
+
+    window.handleLogin = (e) => {
+      e.preventDefault();
+      const id = document.getElementById('loginId').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const m = state.members.find(x => x.phone === id || x.email.toLowerCase() === id || x.id.toLowerCase() === id);
+      if (!m || m.password !== pass) {
+        return toast('ফোন/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।', 'error');
+      }
+      if (m.status !== 'Approved') {
+        document.getElementById('pendingAlertBox').classList.remove('hidden');
+        return toast('আপনার আবেদনটি অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে।', 'warn');
+      }
+      session = { id: m.id, name: m.name };
+      localStorage.setItem(SESS_KEY, JSON.stringify(session));
+      closeAuthModal();
+      toast(`${m.name}, স্বাগতম!`, 'success');
+      renderAll();
+    };
+
+    window.handleRegister = async (e) => {
+      e.preventDefault();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      if (state.members.some(m => m.phone === phone || m.email.toLowerCase() === email)) {
+        return toast('এই ফোন নম্বর বা ইমেইল দিয়ে আগেই আবেদন করা হয়েছে।', 'error');
+      }
+      const newMember = {
+        id: 'MEM-' + Math.floor(200 + Math.random() * 799),
+        name: document.getElementById('regName').value.trim(),
+        phone, email,
+        password: document.getElementById('regPass').value,
+        status: 'Pending',
+        rsvp: document.getElementById('regRsvp').value,
+        guests: 0,
+        paymentStatus: 'Due',
+        committeeRole: '',
+        duty: 'অপেক্ষমাণ'
+      };
+      state.members.push(newMember);
+      await persist();
+      e.target.reset();
+      setAuthTab('login');
+      document.getElementById('pendingAlertBox').classList.remove('hidden');
+      toast('আপনার আবেদনটি অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে।', 'warn');
+    };
+
+    window.logoutMember = () => {
+      session = null;
+      localStorage.removeItem(SESS_KEY);
+      toast('সফলভাবে লগআউট হয়েছেন।', 'info');
+      renderAll();
+    };
+
+    // Global Search
+    window.openSearchModal = () => {
+      document.getElementById('searchModal').classList.remove('hidden');
+      document.getElementById('globalSearchInput').focus();
+      runGlobalSearch();
+    };
+    window.closeSearchModal = () => document.getElementById('searchModal').classList.add('hidden');
+    window.runGlobalSearch = () => {
+      const q = (document.getElementById('globalSearchInput').value || '').trim().toLowerCase();
+      const res = [];
+      state.members.filter(m => m.status === 'Approved').forEach(m => {
+        if (!q || [m.name, m.id, m.committeeRole].some(v => (v || '').toLowerCase().includes(q))) {
+          res.push({ tag: m.committeeRole ? 'কমিটি' : 'সদস্য', title: m.name, sub: `${m.id} · ${m.committeeRole || 'সাধারণ সদস্য'}` });
+        }
+      });
+      state.menu.forEach(x => { if (!q || x.title.toLowerCase().includes(q)) res.push({ tag: 'মেনু', title: x.title, sub: `${x.time} · ${x.detail}` }); });
+      state.notices.forEach(n => { if (!q || n.title.toLowerCase().includes(q)) res.push({ tag: 'নোটিস', title: n.title, sub: n.date }); });
+      state.budgets.forEach(b => { if (!q || b.category.toLowerCase().includes(q)) res.push({ tag: 'বাজেট', title: b.category, sub: `${fmtBDT(b.spent)} / ${fmtBDT(b.allocated)}` }); });
+      (state.homeCollections || []).forEach(c => {
+        if (!q || [c.item, c.collectedFrom, c.collectorName, c.status, c.note].some(v => (v || '').toLowerCase().includes(q))) {
+          res.push({ tag: 'কালেকশন', title: `${c.item} (${c.qty})`, sub: `${c.collectedFrom} · ${c.status}` });
+        }
+      });
+      document.getElementById('globalSearchResults').innerHTML = res.slice(0, 18).map(r => `
+        <div class="violet-tile p-3 flex justify-between items-center gap-2">
+          <div><div class="font-bold text-white">${r.title}</div><div class="text-xs text-slate-400">${r.sub}</div></div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold">${r.tag}</span>
+        </div>
+      `).join('') || '<div class="text-center text-slate-400 py-5">কোনো তথ্য পাওয়া যায়নি।</div>';
+    };
+
+    // Firebase Config Modal
+    window.openFirebaseModal = () => {
+      document.getElementById('fbConfigText').value = localStorage.getItem(FB_KEY) || '';
+      document.getElementById('firebaseModal').classList.remove('hidden');
+    };
+    window.closeFirebaseModal = () => document.getElementById('firebaseModal').classList.add('hidden');
+    window.saveFirebaseConfig = () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('fbConfigText').value.trim());
+        if (!parsed.apiKey || !parsed.projectId) return toast('apiKey ও projectId আবশ্যক।', 'error');
+        localStorage.setItem(FB_KEY, JSON.stringify(parsed));
+        closeFirebaseModal();
+        initFirebase();
+        toast('Firebase কানেক্ট হচ্ছে...', 'success');
+      } catch {
+        toast('সঠিক JSON ফরম্যাট দিন।', 'error');
+      }
+    };
+    window.clearFirebaseConfig = () => {
+      localStorage.removeItem(FB_KEY);
+      fbOnline = false;
+      closeFirebaseModal();
+      setSyncStatus(false);
+      toast('লোকাল ডেমো মোডে ফিরে গেছে।', 'info');
+    };
+
+    // Payment submission
+    window.submitPayment = async (e) => {
+      e.preventDefault();
+      if (!session) {
+        openAuthModal('login');
+        return toast('পেমেন্ট জমা দিতে আগে লগইন করুন।', 'warn');
+      }
+      const amt = Number(document.getElementById('payAmount').value);
+      const method = document.getElementById('payMethod').value;
+      const trxId = document.getElementById('payTrx').value.trim();
+      state.payments.unshift({
+        id: 'PAY-' + Math.floor(1000 + Math.random() * 9000),
+        memberId: session.id,
+        memberName: session.name,
+        amount: amt, method, trxId,
+        status: 'Pending Verification',
+        date: new Date().toISOString().slice(0, 10)
+      });
+      await persist();
+      e.target.reset();
+      toast('পেমেন্ট রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করবেন।', 'success');
+      renderBudget();
+    };
+
+    window.votePoll = async (pollId, idx) => {
+      if (!session) {
+        openAuthModal('login');
+        return toast('ভোট দিতে অনুগ্রহ করে লগইন করুন।', 'warn');
+      }
+      const p = state.polls.find(x => x.id === pollId);
+      if (!p) return;
+      p.options[idx].votes += 1;
+      await persist();
+      toast('আপনার ভোট সংরক্ষিত হয়েছে!', 'success');
+      renderMenu();
+    };
+
+    const HC_STATUS_ORDER = ['সংগ্রহ বাকি', 'সংগৃহীত', 'ভেন্যুতে জমা', 'ফেরত দেওয়া হয়েছে'];
+    const HC_STATUS_STYLE = {
+      'সংগ্রহ বাকি': 'bg-amber-400/20 text-amber-300 border-amber-400/30',
+      'সংগৃহীত': 'bg-sky-500/20 text-sky-300 border-sky-400/30',
+      'ভেন্যুতে জমা': 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+      'ফেরত দেওয়া হয়েছে': 'bg-violet-500/20 text-violet-300 border-violet-400/30'
+    };
+
+    function formatNowBn() {
+      try {
+        return new Date().toLocaleString('bn-BD', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      } catch {
+        return new Date().toISOString().slice(0, 16).replace('T', ' ');
+      }
+    }
+
+    window.setHcFilter = (f) => {
+      hcFilter = f;
+      renderHomeCollections();
+    };
+
+    window.submitHomeCollection = async (e) => {
+      e.preventDefault();
+      if (!session) {
+        openAuthModal('login');
+        return toast('কালেকশন এন্ট্রি দিতে অনুগ্রহ করে লগইন করুন।', 'warn');
+      }
+      const me = state.members.find(x => x.id === session.id);
+      const isCommittee = Boolean(me?.committeeRole);
+      const entry = {
+        id: 'HC-' + Math.floor(200 + Math.random() * 799),
+        item: document.getElementById('hcItem').value.trim(),
+        qty: document.getElementById('hcQty').value.trim(),
+        collectedFrom: document.getElementById('hcFrom').value.trim(),
+        collectorName: document.getElementById('hcCollector').value.trim() || session.name,
+        collectorRole: isCommittee ? me.committeeRole : 'সাধারণ সদস্য (নিজস্ব)',
+        collectorId: session.id,
+        status: document.getElementById('hcStatus').value,
+        note: document.getElementById('hcNote').value.trim(),
+        updatedBy: session.name,
+        updatedAt: formatNowBn()
+      };
+      if (!Array.isArray(state.homeCollections)) state.homeCollections = [];
+      state.homeCollections.unshift(entry);
+      await persist();
+      e.target.reset();
+      toast('বাসা থেকে কালেকশন এন্ট্রি সফলভাবে যুক্ত হয়েছে!', 'success');
+      renderHomeCollections();
+    };
+
+    window.cycleHcStatus = async (id) => {
+      if (!session) {
+        openAuthModal('login');
+        return toast('স্ট্যাটাস পরিবর্তন করতে আগে লগইন করুন।', 'warn');
+      }
+      const me = state.members.find(x => x.id === session.id);
+      const item = (state.homeCollections || []).find(c => c.id === id);
+      if (!item) return;
+      const canEdit = Boolean(me?.committeeRole) || item.collectorId === session.id;
+      if (!canEdit) {
+        return toast('শুধু কমিটির সদস্য বা যিনি এন্ট্রি করেছেন তিনিই স্ট্যাটাস আপডেট করতে পারবেন।', 'warn');
+      }
+      const curIdx = HC_STATUS_ORDER.indexOf(item.status);
+      const nextStatus = HC_STATUS_ORDER[(curIdx + 1) % HC_STATUS_ORDER.length];
+      item.status = nextStatus;
+      item.updatedBy = session.name;
+      item.updatedAt = formatNowBn();
+      await persist();
+      toast(`স্ট্যাটাস আপডেট: ${nextStatus}`, 'success');
+      renderHomeCollections();
+    };
+
+    window.updateHcStatusDirect = async (id, nextStatus) => {
+      if (!session) {
+        openAuthModal('login');
+        return toast('স্ট্যাটাস পরিবর্তন করতে আগে লগইন করুন।', 'warn');
+      }
+      const me = state.members.find(x => x.id === session.id);
+      const item = (state.homeCollections || []).find(c => c.id === id);
+      if (!item) return;
+      const canEdit = Boolean(me?.committeeRole) || item.collectorId === session.id;
+      if (!canEdit) {
+        return toast('শুধু কমিটির সদস্য বা যিনি এন্ট্রি করেছেন তিনিই স্ট্যাটাস আপডেট করতে পারবেন।', 'warn');
+      }
+      item.status = nextStatus;
+      item.updatedBy = session.name;
+      item.updatedAt = formatNowBn();
+      await persist();
+      toast(`${item.item} → ${nextStatus}`, 'success');
+      renderHomeCollections();
+    };
+
+    function renderHomeCollections() {
+      const list = state.homeCollections || [];
+      const me = session ? state.members.find(x => x.id === session.id) : null;
+      const isCommittee = Boolean(me?.committeeRole);
+
+      const badge = document.getElementById('hcRoleBadge');
+      const formTitle = document.getElementById('hcFormTitle');
+      const formHint = document.getElementById('hcFormHint');
+      const collectorInput = document.getElementById('hcCollector');
+      if (me) {
+        badge.textContent = isCommittee ? `🏅 ${me.committeeRole}` : '🙋 সাধারণ সদস্য';
+        badge.className = isCommittee
+          ? 'px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/35 text-xs font-extrabold'
+          : 'px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 text-xs font-bold';
+        formTitle.textContent = isCommittee ? '➕ নতুন কালেকশন এন্ট্রি (কমিটি সদস্য)' : '➕ আমি যা আনবো (নিজস্ব সামগ্রী)';
+        formHint.textContent = `${me.name} হিসেবে লগইন আছেন`;
+        if (collectorInput && !collectorInput.value) collectorInput.value = me.name;
+      } else {
+        badge.textContent = '🔒 লগইন প্রয়োজন';
+        badge.className = 'px-3 py-1 rounded-full bg-white/10 text-slate-300 text-xs font-bold';
+        formTitle.textContent = '➕ নতুন কালেকশন এন্ট্রি';
+        formHint.textContent = 'এন্ট্রি দিতে আগে লগইন করুন';
+      }
+
+      const total = list.length;
+      const collected = list.filter(x => x.status === 'সংগৃহীত').length;
+      const delivered = list.filter(x => x.status === 'ভেন্যুতে জমা').length;
+      const pending = list.filter(x => x.status === 'সংগ্রহ বাকি').length;
+
+      document.getElementById('hcSummaryStrip').innerHTML = `
+        <div class="violet-tile p-3"><div class="text-lg font-extrabold text-white">${toBn(total)}</div><div class="text-[11px] text-slate-400">মোট আইটেম</div></div>
+        <div class="violet-tile p-3"><div class="text-lg font-extrabold text-sky-300">${toBn(collected)}</div><div class="text-[11px] text-slate-400">সংগৃহীত</div></div>
+        <div class="violet-tile p-3"><div class="text-lg font-extrabold text-emerald-300">${toBn(delivered)}</div><div class="text-[11px] text-slate-400">ভেন্যুতে জমা</div></div>
+        <div class="violet-tile p-3"><div class="text-lg font-extrabold text-amber-300">${toBn(pending)}</div><div class="text-[11px] text-slate-400">বাকি আছে</div></div>
+      `;
+
+      const filters = ['সব', 'সংগ্রহ বাকি', 'সংগৃহীত', 'ভেন্যুতে জমা', 'ফেরত দেওয়া হয়েছে', 'আমার কালেকশন'];
+      document.getElementById('hcFilterPills').innerHTML = filters.map(f => {
+        const active = hcFilter === f;
+        return `<button onclick="setHcFilter('${f}')" class="px-3 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-[#f6c453] text-[#0f0d1f]' : 'bg-white/10 text-slate-300 hover:bg-white/15'}">${f}</button>`;
+      }).join('');
+
+      const filtered = list.filter(item => {
+        if (hcFilter === 'সব') return true;
+        if (hcFilter === 'আমার কালেকশন') return session && (item.collectorId === session.id || item.collectorName === session.name);
+        return item.status === hcFilter;
+      });
+
+      document.getElementById('hcList').innerHTML = filtered.map(c => {
+        const stCls = HC_STATUS_STYLE[c.status] || 'bg-white/10 text-white border-white/15';
+        const canEdit = Boolean(session) && (isCommittee || c.collectorId === session.id);
+        return `
+          <div class="violet-tile p-4 space-y-2.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-extrabold text-white text-sm sm:text-base">${c.item}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-white/10 text-amber-200 text-[11px] font-bold">${c.qty}</span>
+                </div>
+                <div class="text-xs text-slate-300 mt-1">🏠 সংগ্রহ: <b class="text-white">${c.collectedFrom}</b> · 🧑 দায়িত্বে: <b class="text-indigo-200">${c.collectorName}</b> <span class="text-slate-400">(${c.collectorRole || 'সদস্য'})</span></div>
+                ${c.note ? `<div class="text-xs text-amber-200/90 mt-1">📝 নোট: ${c.note}</div>` : ''}
+              </div>
+              <span class="px-2.5 py-1 rounded-full border text-[11px] font-extrabold shrink-0 ${stCls}">${c.status}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+              <div class="text-[11px] text-slate-400">সর্বশেষ আপডেট: ${c.updatedBy || c.collectorName} · ${c.updatedAt || '—'}</div>
+              ${canEdit ? `
+                <div class="flex items-center gap-1.5">
+                  <select onchange="updateHcStatusDirect('${c.id}', this.value)" class="violet-input px-2.5 py-1 text-[11px] text-white font-bold">
+                    ${HC_STATUS_ORDER.map(st => `<option value="${st}" ${c.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                  <button onclick="cycleHcStatus('${c.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 text-[11px] font-bold transition">পরবর্তী ধাপ ↻</button>
+                </div>
+              ` : `<span class="text-[11px] text-slate-500">কমিটি কর্তৃক আপডেটযোগ্য</span>`}
+            </div>
+          </div>
+        `;
+      }).join('') || '<div class="text-center text-sm text-slate-400 py-5">এই ফিল্টারে কোনো কালেকশন তথ্য পাওয়া যায়নি।</div>';
+    }
+
+    function renderIdCard() {
+      const m = session ? state.members.find(x => x.id === session.id) : null;
+      const prompt = document.getElementById('idLoginPrompt');
+      const cardEl = document.getElementById('idCardElement');
+      const displayMember = m || {
+        id: 'DEMO-000', name: 'সদস্য (লগইন করুন)', phone: '017********',
+        committeeRole: '', duty: 'পার্টি ও পিকনিক অংশগ্রহণকারী', status: 'Pending', paymentStatus: '—'
+      };
+      prompt.classList.toggle('hidden', Boolean(m));
+
+      const theme = getRoleTheme(displayMember.committeeRole);
+      cardEl.className = `w-full max-w-md rounded-3xl p-5 sm:p-6 relative overflow-hidden text-white ${theme.card}`;
+      document.getElementById('idRoleBadge').className = `inline-flex items-center gap-1.5 mt-1.5 px-3 py-1 rounded-full text-xs font-extrabold ${theme.badge}`;
+      document.getElementById('idRoleBadge').textContent = displayMember.committeeRole ? `🏅 ${displayMember.committeeRole}` : 'সাধারণ সদস্য';
+      document.getElementById('idUid').textContent = displayMember.id;
+      document.getElementById('idName').textContent = displayMember.name;
+      document.getElementById('idDuty').textContent = `দায়িত্ব: ${displayMember.duty || 'অংশগ্রহণকারী'}`;
+      document.getElementById('idPhone').textContent = `📞 ${displayMember.phone}`;
+      document.getElementById('idStatusPill').textContent = displayMember.status === 'Approved' ? '✓ Verified' : displayMember.status;
+      document.getElementById('idPayPill').textContent = `Payment: ${displayMember.paymentStatus || 'Due'}`;
+
+      // Build REAL Scannable QR Code payload
+      const qrPayload = JSON.stringify({
+        event: '31 Dec Party 2026',
+        uid: displayMember.id,
+        name: displayMember.name,
+        role: displayMember.committeeRole || 'General Member',
+        phone: displayMember.phone,
+        status: displayMember.status === 'Approved' ? 'Verified/Approved' : displayMember.status,
+        payment: displayMember.paymentStatus || 'Due'
+      });
+
+      const qrBox = document.getElementById('qrContainer');
+      qrBox.innerHTML = '';
+      try {
+        qrInstance = new QRCode(qrBox, {
+          text: qrPayload,
+          width: 96,
+          height: 96,
+          colorDark: '#0f0d1f',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } catch (err) {
+        qrBox.innerHTML = '<div class="text-[10px] text-slate-800">QR লোড হচ্ছে...</div>';
+      }
+    }
+
+    window.downloadIdCardPng = async () => {
+      if (!session) {
+        openAuthModal('login');
+        return toast('আইডি কার্ড ডাউনলোড করতে আগে লগইন করুন।', 'warn');
+      }
+      const btn = document.getElementById('btnDownloadId');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ তৈরি হচ্ছে...';
+      try {
+        const el = document.getElementById('idCardElement');
+        const canvas = await html2canvas(el, {
+          scale: 3,
+          backgroundColor: null,
+          useCORS: true,
+          logging: false
+        });
+        const a = document.createElement('a');
+        a.download = `ID-Card-${session.id}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        toast('QR কোডসহ আইডি কার্ড PNG ডাউনলোড হয়েছে!', 'success');
+      } catch (err) {
+        toast('ডাউনলোড করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>⬇️</span><span>PNG ডাউনলোড করুন</span>';
+      }
+    };
+
+    function renderMembers() {
+      const approved = state.members.filter(m => m.status === 'Approved');
+      const going = approved.filter(m => m.rsvp === 'Going').length;
+      const maybe = approved.filter(m => m.rsvp === 'Maybe').length;
+      const comm = approved.filter(m => m.committeeRole).length;
+      document.getElementById('rsvpSummary').innerHTML = `
+        <div class="violet-tile p-3"><div class="text-lg font-extrabold text-emerald-300">${toBn(going)}</div><div class="text-[11px] text-slate-400">Going</div></div>
+        <div class="violet-tile p-3"><div class="text-lg font-extrabold text-amber-300">${toBn(maybe)}</div><div class="text-[11px] text-slate-400">Maybe</div></div>
+        <div class="violet-tile p-3"><div class="text-lg font-extrabold text-indigo-300">${toBn(comm)}</div><div class="text-[11px] text-slate-400">কমিটি</div></div>
+      `;
+
+      const q = (document.getElementById('memberSearchInput').value || '').trim().toLowerCase();
+      const filter = document.getElementById('memberFilterSelect').value;
+      const list = approved.filter(m => {
+        const matchQ = !q || [m.name, m.id, m.committeeRole].some(v => (v || '').toLowerCase().includes(q));
+        const matchF = filter === 'ALL' || (filter === 'Committee' ? Boolean(m.committeeRole) : m.rsvp === filter);
+        return matchQ && matchF;
+      });
+
+      document.getElementById('membersList').innerHTML = list.map(m => {
+        const isSelf = session?.id === m.id;
+        return `
+          <div class="violet-tile p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-white truncate">${m.name}</span>
+                ${m.committeeRole ? `<span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold">${m.committeeRole}</span>` : ''}
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5 font-mono">${m.id} · ${maskPhone(m.phone, isSelf)}</div>
+            </div>
+            <div class="text-right shrink-0 space-y-1">
+              <div class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${m.rsvp === 'Going' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-400/20 text-amber-300'}">${m.rsvp}</div>
+              <div class="text-[10px] text-slate-400">${m.paymentStatus}</div>
+            </div>
+          </div>
+        `;
+      }).join('') || '<div class="col-span-full text-center text-sm text-slate-400 py-6">কোনো সদস্য পাওয়া যায়নি।</div>';
+    }
+
+    function renderBudget() {
+      const totalAlloc = state.budgets.reduce((s, b) => s + Number(b.allocated || 0), 0);
+      const totalSpent = state.budgets.reduce((s, b) => s + Number(b.spent || 0), 0);
+      const goingCount = Math.max(1, state.members.filter(m => m.status === 'Approved' && m.rsvp === 'Going').length);
+      document.getElementById('perHeadInfo').textContent = `মোট বাজেট ${fmtBDT(totalAlloc)} · খরচ ${fmtBDT(totalSpent)} · আনুমানিক জনপ্রতি ${fmtBDT(Math.ceil(totalAlloc / goingCount))}`;
+
+      document.getElementById('budgetBars').innerHTML = state.budgets.map(b => {
+        const pct = b.allocated > 0 ? Math.min(100, Math.round((b.spent / b.allocated) * 100)) : 0;
+        const over = b.spent > b.allocated;
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs sm:text-sm">
+              <span class="font-bold text-white">${b.category} ${over ? '<span class="text-rose-400">(ওভার)</span>' : ''}</span>
+              <span class="text-slate-300">${fmtBDT(b.spent)} / <b class="text-amber-300">${fmtBDT(b.allocated)}</b></span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full ${over ? 'bg-rose-500' : 'bg-gradient-to-r from-indigo-400 to-[#f6c453]'}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const myPays = session ? state.payments.filter(p => p.memberId === session.id) : [];
+      document.getElementById('myPaymentsList').innerHTML = myPays.length
+        ? `<div class="text-xs font-bold text-slate-400 pt-2">আমার জমা দেওয়া পেমেন্ট:</div>` + myPays.map(p => `
+            <div class="violet-tile p-3 flex justify-between items-center text-xs sm:text-sm">
+              <div><b class="text-white">${fmtBDT(p.amount)}</b> · ${p.method} (${p.trxId})</div>
+              <span class="px-2.5 py-0.5 rounded-full font-bold text-[11px] ${p.status === 'Verified' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-400/20 text-amber-300'}">${p.status}</span>
+            </div>
+          `).join('')
+        : '<div class="text-xs text-slate-400 pt-1">আপনার কোনো পেমেন্ট রেকর্ড পাওয়া যায়নি।</div>';
+    }
+
+    function renderMenu() {
+      document.getElementById('foodMenuList').innerHTML = state.menu.map(m => `
+        <div class="violet-tile p-3.5 space-y-1">
+          <div class="flex justify-between gap-2"><b class="text-white">${m.title}</b><span class="text-xs text-amber-300 font-bold">${m.time}</span></div>
+          <div class="text-xs text-slate-300">${m.detail}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('homeItemsList').innerHTML = state.homeItems.map(h => `
+        <div class="violet-tile p-3 flex justify-between items-center gap-2">
+          <div><b class="text-white">${h.item}</b> <span class="text-xs text-slate-400">(${h.qty}) · ${h.member}</span></div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">${h.status}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('pollsList').innerHTML = state.polls.map(p => {
+        const total = Math.max(1, p.options.reduce((s, o) => s + o.votes, 0));
+        return `
+          <div class="violet-tile p-4 space-y-2.5">
+            <div class="font-bold text-white text-sm">${p.question}</div>
+            <div class="space-y-2">
+              ${p.options.map((o, idx) => {
+                const pct = Math.round((o.votes / total) * 100);
+                return `
+                  <button onclick="votePoll('${p.id}', ${idx})" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition space-y-1">
+                    <div class="flex justify-between text-xs"><span class="text-slate-100 font-semibold">${o.label}</span><span class="text-amber-300 font-bold">${o.votes} ভোট (${pct}%)</span></div>
+                    <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-indigo-400 rounded-full" style="width:${pct}%"></div></div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      const logged = Boolean(session);
+      document.getElementById('btnLoginHeader').classList.toggle('hidden', logged);
+      document.getElementById('logoutMenuWrap').classList.toggle('hidden', !logged);
+      const chip = document.getElementById('userChip');
+      if (logged) {
+        chip.textContent = `👤 ${session.name}`;
+        chip.classList.remove('hidden');
+      } else {
+        chip.classList.add('hidden');
+      }
+
+      const approvedCount = state.members.filter(m => m.status === 'Approved').length;
+      const totalCollected = state.payments.filter(p => p.status === 'Verified').reduce((s, p) => s + Number(p.amount || 0), 0);
+      const totalSpent = state.budgets.reduce((s, b) => s + Number(b.spent || 0), 0);
+
+      document.getElementById('statGrid').innerHTML = [
+        { icon: '👥', bg: 'bg-sky-500/15 text-sky-300', label: 'মোট সদস্য', val: `${toBn(approvedCount)} জন` },
+        { icon: '💰', bg: 'bg-emerald-500/15 text-emerald-300', label: 'মোট জমা', val: fmtBDT(totalCollected) },
+        { icon: '🧾', bg: 'bg-amber-500/15 text-amber-300', label: 'মোট খরচ', val: fmtBDT(totalSpent) },
+        { icon: '💼', bg: 'bg-violet-500/15 text-violet-300', label: 'অবশিষ্ট ব্যালেন্স', val: fmtBDT(totalCollected - totalSpent) }
+      ].map(s => `
+        <div class="violet-card p-4 space-y-2">
+          <div class="w-10 h-10 rounded-xl ${s.bg} flex items-center justify-center text-lg">${s.icon}</div>
+          <div class="text-xs text-slate-400">${s.label}</div>
+          <div class="text-xl sm:text-2xl font-extrabold text-white">${s.val}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('noticeList').innerHTML = state.notices.map(n => `
+        <div class="violet-tile p-3.5 space-y-1">
+          <div class="flex justify-between gap-2">
+            <div class="font-bold text-sm ${n.urgent ? 'text-amber-300' : 'text-white'}">${n.urgent ? '📌 ' : ''}${n.title}</div>
+            <span class="text-[11px] text-slate-400 shrink-0">${n.date}</span>
+          </div>
+          <div class="text-xs text-slate-300">${n.body}</div>
+        </div>
+      `).join('');
+
+      renderMembers();
+      renderBudget();
+      renderMenu();
+      renderIdCard();
+      renderHomeCollections();
+
+      // Auto-synced committee members
+      const committee = state.members.filter(m => m.status === 'Approved' && m.committeeRole);
+      document.getElementById('committeeList').innerHTML = committee.map(c => {
+        const th = getRoleTheme(c.committeeRole);
+        return `
+          <div class="rounded-2xl p-4 ${th.card} flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${th.badge}">${c.committeeRole}</span>
+              <div class="text-base font-extrabold text-white mt-1.5">${c.name}</div>
+              <div class="text-xs text-slate-200 mt-0.5">${c.duty || 'কমিটি দায়িত্ব'}</div>
+            </div>
+            <span class="text-[11px] font-mono text-amber-200">${c.id}</span>
+          </div>
+        `;
+      }).join('') || '<div class="col-span-full text-center text-sm text-slate-400 py-5">এখনো কোনো কমিটি সদস্য নির্ধারণ করা হয়নি।</div>';
+
+      document.getElementById('scheduleTimeline').innerHTML = state.schedule.map(s => `
+        <div class="violet-tile p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-amber-400/15 text-amber-300 font-mono text-xs font-extrabold shrink-0">${s.time}</span>
+            <div class="font-bold text-white text-sm">${s.title}</div>
+          </div>
+          <span class="text-xs text-slate-400 shrink-0">${s.owner}</span>
+        </div>
+      `).join('');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    switchTab('dashboard');
+    initFirebase();
+  </script>
+</body>
+</html>
